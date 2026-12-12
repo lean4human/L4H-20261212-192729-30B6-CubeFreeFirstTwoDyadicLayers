@@ -24,6 +24,30 @@
           "value": "本题对应原文陈述《前两个二进层的联合密度界》，给出可独立核验的 Lean 命题。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty finite set obeys the hypotheses and supplies the zero-cardinality boundary.",
+        "correspondence": {
+          "conclusion": "The closed proposition states the full claimed bound or statement for all the source parameters.",
+          "correspondence": "The first layer is the odd residues. The second is the exact valuation-one layer except when it is the complete subgroup of even residues.",
+          "definitions": "A projective cube consists of all nonempty sums of three generators. The generators may repeat.",
+          "hypotheses": "The quantified restrictions on the input agree with the arithmetic setting in the fixed edition.",
+          "reviewer": "site-review-j372-VmOdBHcTjzPpzeLGkz8F1UEsEy-V6RkgIHcBPE",
+          "scope": "The triplet counting bound is separate from Lemma Three's conditions and directly controls the first two layers.",
+          "source_statement": "The point quotation is from Section 2, page 3, counting the first two layers of the cited edition."
+        },
+        "dependencies": "The frozen statement uses the finite set, number theoretic and ordered field definitions from Mathlib.",
+        "domains": "The first layer is the odd residues. The second is the exact valuation-one layer except when it is the complete subgroup of even residues.",
+        "evidence": {
+          "audit_sha256": "972f6e6a27c2d9d1adfb678a524eb739137c954743f6108b3ea6279da4c1544f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ff00a73f8cf06f0d615b0f53226136862343caba473a247d7ad779f6795e821c"
+        },
+        "nonvacuity": "The empty set avoids all cubes. In a nontrivial group, a set with a single element of order at least four also avoids the full projective cube.",
+        "preparer": "site-publication-49386ec345adc161a132f3b5fb5ed4830c25d7ff",
+        "reviewer": "site-review-j372-VmOdBHcTjzPpzeLGkz8F1UEsEy-V6RkgIHcBPE",
+        "source_sha256": "463b9fb067dc0822a84cb7b9500ad9d07004a23f6ab8dd90cebb7da721ada783",
+        "target_digest": "91ee9e59baa64252d0f259d309d8b551aa38ae1b8450794dfcd432016a0135b8"
+      },
       "source": {
         "authors": [
           "Žarko Ranđelović"
@@ -34,7 +58,7 @@
         "revision": "49386ec345adc161a132f3b5fb5ed4830c25d7ff",
         "sha256": "463b9fb067dc0822a84cb7b9500ad9d07004a23f6ab8dd90cebb7da721ada783"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "91ee9e59baa64252d0f259d309d8b551aa38ae1b8450794dfcd432016a0135b8"
     }
   }
