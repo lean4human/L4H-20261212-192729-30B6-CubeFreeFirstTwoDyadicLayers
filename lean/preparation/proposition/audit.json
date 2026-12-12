@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "When the binary valuation is one, doubling bijects the odd residues with the even subgroup. For larger valuation it has fibers of size two on the successor layer.",
+      "clause": "source-claim",
+      "conclusion": "In triples beginning at odd residues, the first and third entries give the odd contribution twice and the middle entry contributes the next-layer density once after normalization.",
+      "definitions": "Densities use the entire odd layer and its first successor as denominators, with the subgroup convention at the last layer.",
+      "dependencies": "The target uses cyclic finite groups, a Boolean-free cube definition, layer cardinalities and real arithmetic.",
+      "hypotheses": "Evenness ensures the odd layer and the successor exist. Coprimality with three makes multiplication by three a permutation on the odd residues.",
+      "nonvacuity": "At modulus two the odd singleton gives value two for the left side, showing the boundary inequality is tight in that case.",
+      "quantifiers": "Every positive even modulus coprime to three and every cube-free finite subset are included, with no odd-density threshold.",
+      "scope_and_credit": "Page three proves this additional inequality immediately after Lemma 3. It needs no lower bound on the odd density.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ff00a73f8cf06f0d615b0f53226136862343caba473a247d7ad779f6795e821c",
+  "repository": "lean4human/L4H-20261212-192729-30B6-CubeFreeFirstTwoDyadicLayers",
+  "reviewer_operation": "site-review-j372-VmOdBHcTjzPpzeLGkz8F1UEsEy-V6RkgIHcBPE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Every positive even modulus coprime to three and every cube-free finite subset are included, with no odd-density threshold. Densities use the entire odd layer and its first successor as denominators, with the subgroup convention at the last layer. Evenness ensures the odd layer and the successor exist. Coprimality with three makes multiplication by three a permutation on the odd residues. In triples beginning at odd residues, the first and third entries give the odd contribution twice and the middle entry contributes the next-layer density once after normalization. When the binary valuation is one, doubling bijects the odd residues with the even subgroup. For larger valuation it has fibers of size two on the successor layer. At modulus two the odd singleton gives value two for the left side, showing the boundary inequality is tight in that case. The target uses cyclic finite groups, a Boolean-free cube definition, layer cardinalities and real arithmetic. Page three proves this additional inequality immediately after Lemma 3. It needs no lower bound on the odd density.",
+  "source_digest": "463b9fb067dc0822a84cb7b9500ad9d07004a23f6ab8dd90cebb7da721ada783",
+  "target_id": "proposition"
+}

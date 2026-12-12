@@ -1,0 +1,75 @@
+{
+  "clauses": [
+    {
+      "excerpt": "2\\alpha_0+\\alpha_1\\leq 2",
+      "id": "source-claim",
+      "lean_fragment": "∀ (m : ℕ) [NeZero m], Even m → ¬ 3 ∣ m →\n    ∀ A : Finset (ZMod m), ProjectiveCubeFree A →\n      2 * CubeLayerDensity A 0 + CubeLayerDensity A 1 ≤ 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-49386ec345adc161a132f3b5fb5ed4830c25d7ff",
+  "reading": {
+    "en": {
+      "contribution": "The triplet counting bound is separate from Lemma Three's conditions and directly controls the first two layers.",
+      "credit": "Žarko Ranđelović, Sets without projective cubes in cyclic groups, November 2026 arXiv edition, Section 2, page 3, counting the first two layers.",
+      "motivation": "The triplet counting bound is separate from Lemma Three's conditions and directly controls the first two layers.",
+      "statement": "For a projective three-cube-free set in an even positive cyclic modulus coprime to three, the first two dyadic layers satisfy $2\\alpha_0+\\alpha_1\\leq 2$.",
+      "title": "A bound linking the first two dyadic layers"
+    },
+    "zh": {
+      "contribution": "将该出处的完整命题写成闭合的 Lean 命题。",
+      "credit": "Žarko Ranđelović，《循环群中不含射影立方体的集合》，二零二六年十一月预印本第一版。Section 2, page 3, counting the first two layers。",
+      "motivation": "对《前两个二进层的联合密度界》作独立核验。",
+      "statement": "对正偶数且与三互素的循环模数中的射影立方体自由集合，前两个二进层满足 $2\\alpha_0+\\alpha_1\\leq 2$。",
+      "title": "前两个二进层的联合密度界"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-192729-30B6-CubeFreeFirstTwoDyadicLayers",
+  "review_scope": {
+    "boundary_cases": "The empty finite set obeys the hypotheses and supplies the zero-cardinality boundary.",
+    "correspondence": {
+      "conclusion": "The closed proposition states the full claimed bound or statement for all the source parameters.",
+      "correspondence": "The first layer is the odd residues. The second is the exact valuation-one layer except when it is the complete subgroup of even residues.",
+      "definitions": "A projective cube consists of all nonempty sums of three generators. The generators may repeat.",
+      "hypotheses": "The quantified restrictions on the input agree with the arithmetic setting in the fixed edition.",
+      "reviewer": "site-review-j372-VmOdBHcTjzPpzeLGkz8F1UEsEy-V6RkgIHcBPE",
+      "scope": "The triplet counting bound is separate from Lemma Three's conditions and directly controls the first two layers.",
+      "source_statement": "The point quotation is from Section 2, page 3, counting the first two layers of the cited edition."
+    },
+    "dependencies": "The frozen statement uses the finite set, number theoretic and ordered field definitions from Mathlib.",
+    "domains": "The first layer is the odd residues. The second is the exact valuation-one layer except when it is the complete subgroup of even residues.",
+    "nonvacuity": "The empty set avoids all cubes. In a nontrivial group, a set with a single element of order at least four also avoids the full projective cube.",
+    "preparer": "site-publication-49386ec345adc161a132f3b5fb5ed4830c25d7ff",
+    "reviewer": "site-review-j372-VmOdBHcTjzPpzeLGkz8F1UEsEy-V6RkgIHcBPE",
+    "source_sha256": "463b9fb067dc0822a84cb7b9500ad9d07004a23f6ab8dd90cebb7da721ada783",
+    "target_digest": "91ee9e59baa64252d0f259d309d8b551aa38ae1b8450794dfcd432016a0135b8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Žarko Ranđelović"
+    ],
+    "locator": "Section 2, page 3, counting the first two layers",
+    "path": "README.md",
+    "prior_credit": "Žarko Ranđelović states and proves this result in the cited edition at Section 2, page 3, counting the first two layers. Sisyphus-usiy supplies a complete later argument in Section 6, Step 3, odd-coset counting inequality.",
+    "revision": "49386ec345adc161a132f3b5fb5ed4830c25d7ff",
+    "sha256": "463b9fb067dc0822a84cb7b9500ad9d07004a23f6ab8dd90cebb7da721ada783"
+  },
+  "source_digest": "463b9fb067dc0822a84cb7b9500ad9d07004a23f6ab8dd90cebb7da721ada783",
+  "sources": {
+    "README.md": {
+      "sha256": "463b9fb067dc0822a84cb7b9500ad9d07004a23f6ab8dd90cebb7da721ada783"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef ProjectiveCubeFree {G : Type} [AddCommMonoid G] (A : Finset G) : Prop :=\n  ¬ ∃ x y z : G, x ∈ A ∧ y ∈ A ∧ z ∈ A ∧ x + y ∈ A ∧ x + z ∈ A ∧\n    y + z ∈ A ∧ x + y + z ∈ A\n\ndef CubeLayer {m : ℕ} (k : ℕ) (x : ZMod m) : Prop :=\n  let r := padicValNat 2 m\n  if k < r then 2 ^ k ∣ x.val ∧ ¬ 2 ^ (k + 1) ∣ x.val else 2 ^ r ∣ x.val\n\nnoncomputable def CubeLayerDensity {m : ℕ} [NeZero m] (A : Finset (ZMod m)) (k : ℕ) : ℝ := by\n  classical\n  exact ((A.filter (CubeLayer k)).card : ℝ) /\n    (Finset.univ.filter (CubeLayer (m := m) k)).card\n\ndef wishpool_target_prop : Prop :=\n  ∀ (m : ℕ) [NeZero m], Even m → ¬ 3 ∣ m →\n    ∀ A : Finset (ZMod m), ProjectiveCubeFree A →\n      2 * CubeLayerDensity A 0 + CubeLayerDensity A 1 ≤ 2\n",
+    "state": "preparing",
+    "target_digest": "91ee9e59baa64252d0f259d309d8b551aa38ae1b8450794dfcd432016a0135b8"
+  },
+  "target_id": "proposition"
+}
